@@ -32,4 +32,10 @@ build/
 ### VS Code ###
 .vscode/
 
+### Environment Variables ###
 .env
+
+### H2 Database ###
+data/
+*.mv.db
+*.trace.db
