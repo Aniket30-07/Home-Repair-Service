@@ -1,14 +1,38 @@
 # Home Repair Service Hub
 
-Spring Boot REST API for customer profiles and repair requests. Profiles and requests are stored in a file-backed H2 database at `./data/home-repair-service-hub`, so records survive application restarts.
+Spring Boot REST API for customer profiles and repair requests. PostgreSQL stores the profiles and requests.
 
-## Run
+## Run locally with PostgreSQL
+
+Start the PostgreSQL service (Docker required):
+
+```powershell
+docker compose up -d
+```
+
+The local database listens on `localhost:5432`. The Compose file uses a named volume, so data survives container restarts. Its default credentials are for local development only; set `DB_PASSWORD` before starting Compose and the application to use a different password.
+
+Start the API:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
 The API is available at `http://localhost:8080`.
+
+The default connection settings are database `home_repair_service`, user `home_repair_user`, password `home_repair_dev`. Override them with `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` environment variables. For example, in PowerShell:
+
+```powershell
+$env:DB_PASSWORD = "your-local-password"
+docker compose up -d
+.\mvnw.cmd spring-boot:run
+```
+
+The same environment variables are used when running the test suite, so PostgreSQL must be running first:
+
+```powershell
+.\mvnw.cmd test
+```
 
 ## Endpoints
 
